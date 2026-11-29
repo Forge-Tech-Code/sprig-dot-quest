@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <!-- Placeholder mark, the same shape as the app's launcher icon. -->
+  <rect x="18" y="18" width="72" height="72" rx="18" fill="#3E6B32"/>
+  <path fill="#FFF4E6" d="M52,78V58C38,58 30,48 30,34C44,34 52,42 54,52C58,40 66,34 78,34C78,50 70,60 56,60V78z"/>
+</svg>
