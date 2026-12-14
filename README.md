@@ -6,6 +6,7 @@ The website for Sprig: landing page, privacy policy and terms. Not published yet
 source ~/.nvm/nvm.sh   # Node 24
 npm ci && npm run dev  # http://localhost:5173
 npm run build          # prerenders to dist/
+npm test               # checks dist/, so build first
 ```
 
 ## License
