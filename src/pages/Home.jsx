@@ -13,6 +13,13 @@ const PLANTS = [
   { name: 'Succulent', day: [65, 61], night: [64, 66] },
 ]
 
+/** What the app does today (`../sprig`: ui/home, reminders/). */
+const WHAT = [
+  ['Add your plants', 'A name, and how many days it likes between waterings.'],
+  ['See who is thirsty', 'Today\'s plants come first. Tap to water, and undo a slip.'],
+  ['One quiet reminder', 'Once a day if you want it, and only when somebody needs water.'],
+]
+
 function Shelf({ time, watered, water }) {
   return (
     <div className={`shelf ${time === 'day' ? 'light' : 'dark'}`}>
@@ -47,6 +54,20 @@ export default function Home() {
         <h2>Little reminders for your leafy friends.</h2>
         <PlayButton />
         <p className="small">Android 8.0 and up · one-time purchase, no ads</p>
+        <ul className="what">
+          {WHAT.map(([name, text]) => <li key={name}><h3>{name}</h3><p>{text}</p></li>)}
+        </ul>
+        {/* Seasonal: take the Christmas half out in early January, and the rest at the end of January. */}
+        <section className="season">
+          <img src={asset('photos/windowsill-christmas.webp')} width="1344" height="768" loading="lazy"
+            alt="The same windowsill with fairy lights, fir and red berries, and snow outside" />
+          <div>
+            <h2>The windowsill, dressed for Christmas.</h2>
+            <p>Sprig has a Christmas look. Turn it on in Settings, whenever you like.</p>
+            <h2>This year, keep them all alive.</h2>
+            <p>A New Year's resolution for people with plants: add them once, and let Sprig keep count.</p>
+          </div>
+        </section>
       </main>
     </Layout>
   )

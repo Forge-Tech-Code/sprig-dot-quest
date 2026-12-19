@@ -36,14 +36,21 @@ Playwright browser download.
 - `src/pages/Privacy.jsx` mirrors `../sprig/PRIVACY.md`. Change both together.
 - Colours in `src/index.css` match the app's `ui/theme/Palette.kt`.
 
+## Seasonal copy
+
+The home page has a Christmas part and a New Year part, both about what the app does, never an offer. Remove the first in
+early January and the second at the end of January, together with the store text (`../sprig/store/play-console.md`).
+
 ## What is placeholder
 
-The price ($2.99), the copy, the icon, and the terms (an unreviewed draft). The Play link 404s until the
+The terms (an unreviewed draft). The Play link 404s until the
 app is listed. There are no app screenshots yet.
 
-## Publishing (not done)
+## Publishing
 
 The repo is `Forge-Tech-Code/sprig-web` on GitHub, and it is **public**. Commit messages carry no
-`Co-Authored-By` or session trailers. No domain and no deploy workflow yet. When a domain is chosen:
-copy `deploy.yml` from `booknook-dot-lol`, add `public/CNAME`, a sitemap and `404.html`, set `site.url`,
-and add an Open Graph image. The tests for all of these are skipped until `site.url` is set, then fail until each is done.
+`Co-Authored-By` or session trailers. `.github/workflows/deploy.yml` deploys every push to `main` to
+https://forge-tech-code.github.io/sprig-web/, and Play's privacy policy link points there.
+
+No domain yet, so `site.url` stays empty: the tests take a set URL as a custom domain. When one is chosen, add `public/CNAME`,
+a sitemap, `404.html` and an Open Graph image, and set `site.url`. Those tests are skipped until then.

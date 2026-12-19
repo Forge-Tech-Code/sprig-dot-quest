@@ -8,9 +8,15 @@ export default function Privacy() {
     <Prose title="Privacy">
       <Seo title="Privacy · Sprig" description="Sprig keeps everything on your phone." path="privacy/" />
       <p className="lede">
-        Sprig has no account, no analytics, no advertising and no tracking. It asks for no permissions and has no
-        internet access: what you put in it stays on your phone. Phone backups to Google are switched off, so
+        Sprig, an app by Forge-Tech, has no account, no analytics, no advertising and no tracking. It has no internet
+        access: what you put in it stays on your phone. Phone backups to Google are switched off, so
         uninstalling the app deletes your data.
+      </p>
+
+      <h2>Reminders</h2>
+      <p>
+        The daily reminder is optional and off until you turn it on. Only then does Sprig ask for permission to show
+        notifications. It also uses Android's permission to start after a restart, to set your reminder again.
       </p>
 
       <h2>Payment</h2>

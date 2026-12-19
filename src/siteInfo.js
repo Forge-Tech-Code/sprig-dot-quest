@@ -5,7 +5,7 @@ export const site = {
   url: '',
   // Fixed by the app's applicationId. It 404s until the listing is live.
   playUrl: 'https://play.google.com/store/apps/details?id=dev.forgetech.sprig',
-  price: '$2.99', // placeholder
+  price: '$2.99',
   email: 'info@forge-tech.dev',
   company: 'Forge-Tech',
   companyUrl: 'https://forge-tech.dev',
