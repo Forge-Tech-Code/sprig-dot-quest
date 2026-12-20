@@ -4,13 +4,14 @@ The website for **Sprig**. The app is `../sprig`. Vite, React and vite-react-ssg
 
 ## The design
 
-A windowsill photo with a button on each plant; tapping waters it (drops, tick, caption). Positions are percentages in `PLANTS`, separate for the day and night pictures: re-check them if a picture changes.
+Lime, forest green and orchid pink, with one big plant that droops (chosen by the owner on 2026-12-20). The slider sets the days
+since watering, and "Water" sets them back. `Droop.jsx` bends one picture on a canvas, the same idea as the app's `PlantArt`.
 
 Light and dark follow the system until the visitor presses ◐ (stored as `theme` in `localStorage`; a
-script in `index.html` applies it before the first paint). Fonts: Fraunces and DM Sans.
+script in `index.html` applies it before the first paint). Fonts: Gabarito and Figtree.
 
-The pictures in `public/photos/` are AI-generated (`../sprig/art/photos.sh`), not photographs: never
-present them as real photos or app screenshots.
+`monstera.webp` and `orchid.webp` are AI-generated (`../sprig/art/plants.sh`), not photographs: never present them as real
+photos. `app.webp` is the app's own store screenshot (`../sprig/store/screenshot-1-light.png`): replace it when that changes.
 
 ## Commands
 
@@ -34,7 +35,7 @@ Playwright browser download.
 - Never write a root-relative `/…` path; pages one directory down use `asset(path, depth)`.
 - A new page needs an entry in `routes.jsx` twice: `routes` and `PAGES`. It also needs one in `tests/site.config.mjs`.
 - `src/pages/Privacy.jsx` mirrors `../sprig/PRIVACY.md`. Change both together.
-- Colours in `src/index.css` match the app's `ui/theme/Palette.kt`.
+- The app gets the same look in its version 1.2.0 (`ui/theme/Palette.kt`). Until that ships, its colours and fonts differ.
 
 ## Seasonal copy
 
@@ -44,7 +45,7 @@ early January and the second at the end of January, together with the store text
 ## What is placeholder
 
 The terms (an unreviewed draft). The Play link 404s until the
-app is listed. There are no app screenshots yet.
+app is listed.
 
 ## Publishing
 

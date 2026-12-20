@@ -91,16 +91,20 @@ describe('page: Sprig in the browser', () => {
     }
   })
 
-  test('P06 tapping the plants waters them, and the caption counts down', async () => {
-    const { page, context } = await visit('/', { colorScheme: 'light' })
+  test('P06 watering and the days slider change the plant and its caption', async () => {
+    const { page, context } = await visit('/', { reducedMotion: 'reduce' })
     const status = page.locator('.status')
-    const plants = page.locator('.shelf:visible button.spot')
-    const total = await plants.count()
-    assert.equal(await status.textContent(), 'Tap a plant to water it.')
-    for (let i = 0; i < total; i++) {
-      await plants.nth(i).click()
-      const left = total - i - 1
-      assert.match(await status.textContent(), left ? new RegExp(`watered\\. ${left} to go`) : /Everyone's happy/)
+    const slider = page.locator('#days')
+    const tint = () => page.locator('.droop canvas').last().evaluate((c) => c.style.filter)
+    await page.locator('.droop.ready').waitFor()
+    assert.equal(await status.textContent(), 'Due 3 days ago')
+    assert.doesNotMatch(await tint(), /sepia\(0\)/, 'a thirsty plant does not look thirsty')
+    await page.getByRole('button', { name: 'Water' }).click()
+    assert.equal(await status.textContent(), 'Just watered')
+    assert.match(await tint(), /sepia\(0\)/)
+    for (const [day, text] of [['6', 'Water in 1 day'], ['7', 'Water today'], ['8', 'Due 1 day ago']]) {
+      await slider.fill(day)
+      assert.equal(await status.textContent(), text)
     }
     await context.close()
   })

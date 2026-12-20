@@ -13,7 +13,7 @@ export default function Layout({ depth = 0, children }) {
           <a href={`${home}terms/`}>Terms</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </nav>
-        <p>© {new Date().getFullYear()} <a href={site.companyUrl}>{site.company}</a></p>
+        <p>© {new Date().getFullYear()} <a href={site.companyUrl}>{site.company}</a>. Plant pictures are generated images.</p>
       </footer>
     </>
   )

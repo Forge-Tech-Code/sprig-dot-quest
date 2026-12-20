@@ -1,71 +1,79 @@
 import { useState } from 'react'
+import Droop from '../components/Droop'
 import Layout from '../components/Layout'
 import PlayButton from '../components/PlayButton'
 import Seo from '../components/Seo'
 import ThemeButton from '../components/ThemeButton'
 import { asset } from '../images'
 
-// Where each plant stands, in percent of the picture, by day and by night.
-const PLANTS = [
-  { name: 'Monstera', day: [23.5, 38], night: [30, 39] },
-  { name: 'Basil', day: [49, 52], night: [51, 59] },
-  { name: 'Pothos', day: [68, 34], night: [41, 83] },
-  { name: 'Succulent', day: [65, 61], night: [64, 66] },
-]
+const EVERY = 7 // Monty's days between waterings
 
-/** What the app does today (`../sprig`: ui/home, reminders/). */
+/** What the app does today (`../sprig`: ui/home, widget/, reminders/). */
 const WHAT = [
-  ['Add your plants', 'A name, and how many days it likes between waterings.'],
-  ['See who is thirsty', 'Today\'s plants come first. Tap to water, and undo a slip.'],
+  ['Tap to water', 'Wrong plant? Undo it.'],
+  ['Still damp?', 'Say so, and Sprig asks again in two days.'],
+  ['On your home screen', 'The windowsill is a widget. Water a thirsty plant without opening the app.'],
   ['One quiet reminder', 'Once a day if you want it, and only when somebody needs water.'],
 ]
 
-function Shelf({ time, watered, water }) {
-  return (
-    <div className={`shelf ${time === 'day' ? 'light' : 'dark'}`}>
-      <img src={asset(`photos/windowsill-${time}.webp`)} width="1344" height="768" loading="lazy"
-        alt="Houseplants and a brass watering can on a windowsill" />
-      {PLANTS.map((p) => (
-        <button key={p.name} type="button" className={watered.includes(p.name) ? 'spot wet' : 'spot'}
-          style={{ left: `${p[time][0]}%`, top: `${p[time][1]}%` }} aria-label={`Water the ${p.name.toLowerCase()}`}
-          onClick={() => water(p.name)}>
-          <i /><i /><i />
-        </button>
-      ))}
-    </div>
-  )
+function statusOn(day) {
+  const n = Math.abs(EVERY - day), days = n === 1 ? '1 day' : `${n} days`
+  if (day === 0) return 'Just watered'
+  if (day === EVERY) return 'Water today'
+  return day < EVERY ? `Water in ${days}` : `Due ${days} ago`
 }
 
 export default function Home() {
-  const [watered, setWatered] = useState([])
-  // A watered plant moves to the end of the list, so the caption names the latest one.
-  const water = (name) => setWatered((w) => [...w.filter((n) => n !== name), name])
-  const left = PLANTS.length - watered.length
-  const status = !watered.length ? 'Tap a plant to water it.'
-    : left ? `${watered.at(-1)}: watered. ${left} to go.` : "Everyone's happy."
+  const [day, setDay] = useState(10)
   return (
     <Layout>
-      <Seo title="Sprig: plant watering reminders for Android" description="Little reminders for your leafy friends. One-time purchase on Google Play." />
-      <header className="bar"><h1>Sprig</h1><ThemeButton /></header>
-      <main className="sill">
-        <Shelf time="day" watered={watered} water={water} />
-        <Shelf time="night" watered={watered} water={water} />
-        <p className="status" aria-live="polite">{status}</p>
-        <h2>Little reminders for your leafy friends.</h2>
-        <PlayButton />
-        <p className="small">Android 8.0 and up · one-time purchase, no ads</p>
-        <ul className="what">
-          {WHAT.map(([name, text]) => <li key={name}><h3>{name}</h3><p>{text}</p></li>)}
-        </ul>
-        {/* Seasonal: take the Christmas half out in early January, and the rest at the end of January. */}
+      <Seo title="Sprig: plant watering reminders for Android" description="Plants that droop until you water them, and a widget for your home screen. One-time purchase on Google Play." />
+      <div className="field">
+        <header className="bar wrap"><span className="name">Sprig</span><PlayButton label="Get Sprig" className="short" /><ThemeButton /></header>
+        <section className="hero wrap">
+          <div className="say">
+            <h1>It droops until you water it.</h1>
+            <p>Sprig keeps count of every plant you own, and shows you who is thirsty before the real one wilts.</p>
+            <div className="plant">
+              <div><strong>Monty</strong><p className="status" aria-live="polite">{statusOn(day)}</p></div>
+              <button type="button" onClick={() => setDay(0)}>Water</button>
+              <label htmlFor="days">Days since the last watering: {day}</label>
+              <input id="days" type="range" min="0" max="12" value={day} onChange={(e) => setDay(Number(e.target.value))} />
+            </div>
+          </div>
+          <Droop day={day} />
+        </section>
+      </div>
+      <main>
+        <section className="deep">
+          <div className="wrap split">
+            <img className="phone" src={asset('photos/app.webp')} width="620" height="1237" loading="lazy"
+              alt="Sprig's home screen: plants on a windowsill, and a list with the thirsty ones first" />
+            <div>
+              <h2>The thirsty ones come first.</h2>
+              <ul className="what">
+                {WHAT.map(([name, text]) => <li key={name}><h3>{name}</h3><p>{text}</p></li>)}
+              </ul>
+            </div>
+          </div>
+        </section>
+        {/* Seasonal: take the Christmas sentences out in early January, and the whole section at the end of January. */}
         <section className="season">
-          <img src={asset('photos/windowsill-christmas.webp')} width="1344" height="768" loading="lazy"
-            alt="The same windowsill with fairy lights, fir and red berries, and snow outside" />
-          <div>
-            <h2>The windowsill, dressed for Christmas.</h2>
-            <p>Sprig has a Christmas look. Turn it on in Settings, whenever you like.</p>
-            <h2>This year, keep them all alive.</h2>
-            <p>A New Year's resolution for people with plants: add them once, and let Sprig keep count.</p>
+          <div className="wrap">
+            <div>
+              <h2>This year, keep them all alive.</h2>
+              <p>A New Year's resolution for people with plants: add them once, and let Sprig keep count. There is a Christmas look too, with fairy lights on the sill. Turn it on in Settings.</p>
+            </div>
+            <img src={asset('photos/orchid.webp')} width="520" height="480" loading="lazy" alt="" />
+          </div>
+        </section>
+        <section className="buy">
+          <div className="wrap">
+            <div>
+              <h2>Yours for good.</h2>
+              <p>One payment. No account, no ads, no subscription. Sprig has no internet access, so your plants stay on your phone. Android 8.0 and up.</p>
+            </div>
+            <PlayButton />
           </div>
         </section>
       </main>
