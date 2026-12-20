@@ -51,7 +51,8 @@ app is listed.
 
 The repo is `Forge-Tech-Code/sprig-web` on GitHub, and it is **public**. Commit messages carry no
 `Co-Authored-By` or session trailers. `.github/workflows/deploy.yml` deploys every push to `main` to
-https://forge-tech-code.github.io/sprig-web/, and Play's privacy policy link points there.
+https://sprig.quest/
+(the github.io address redirects there), and Play's privacy policy link points there.
 
-No domain yet, so `site.url` stays empty: the tests take a set URL as a custom domain. When one is chosen, add `public/CNAME`,
-a sitemap, `404.html` and an Open Graph image, and set `site.url`. Those tests are skipped until then.
+The domain is in `site.url`, `public/CNAME`, `robots.txt`, `sitemap.xml` and `404.html`. The sitemap is hand-written: a new page needs a line there.
+`public/og.png` is a 1200x630 shot of the top of the home page in light mode; reshoot it when that or the price changes.

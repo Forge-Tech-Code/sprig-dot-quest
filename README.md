@@ -1,6 +1,6 @@
 # sprig-web
 
-The website for Sprig: landing page, privacy policy and terms. Live at https://forge-tech-code.github.io/sprig-web/.
+The website for Sprig: landing page, privacy policy and terms. Live at https://sprig.quest/.
 
 ```bash
 source ~/.nvm/nvm.sh   # Node 24
