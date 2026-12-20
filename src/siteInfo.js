@@ -7,6 +7,6 @@ export const site = {
   playUrl: 'https://play.google.com/store/apps/details?id=dev.forgetech.sprig',
   price: '$2.99',
   email: 'info@forge-tech.dev',
-  company: 'Forge-Tech',
+  company: 'Forge-Tech LLC',
   companyUrl: 'https://forge-tech.dev',
 }

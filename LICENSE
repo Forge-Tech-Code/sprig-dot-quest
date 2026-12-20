@@ -1,14 +1,14 @@
-Copyright (c) 2026 Forge-Tech. All rights reserved.
+Copyright (c) 2026 Forge-Tech LLC. All rights reserved.
 
 Sprig, including its source code, design, text, images and name, is proprietary
-to Forge-Tech. It is not open source.
+to Forge-Tech LLC. It is not open source.
 
 No permission is granted to use, copy, modify, merge, publish, distribute,
 sublicense or sell any part of it without prior written permission from
-Forge-Tech. Making this repository visible does not grant a licence, beyond the
+Forge-Tech LLC. Making this repository visible does not grant a licence, beyond the
 rights the hosting service's own terms require.
 
-A copy of the app obtained through a store authorised by Forge-Tech may be
+A copy of the app obtained through a store authorised by Forge-Tech LLC may be
 installed and used under that store's terms.
 
 Third-party components are not covered by this notice and remain under their own
@@ -16,5 +16,5 @@ licences. This includes the fonts, licensed under the SIL Open Font License 1.1
 (see third_party/fonts/), and the open source libraries used to build Sprig.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED. TO THE EXTENT PERMITTED BY LAW, FORGE-TECH IS NOT LIABLE FOR ANY CLAIM,
+IMPLIED. TO THE EXTENT PERMITTED BY LAW, FORGE-TECH LLC IS NOT LIABLE FOR ANY CLAIM,
 DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.

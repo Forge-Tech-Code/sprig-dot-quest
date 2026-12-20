@@ -11,7 +11,7 @@ export default function Terms() {
         These terms cover the Sprig app, made by <a href={site.companyUrl}>{site.company}</a>. By using Sprig you
         agree to them.
       </p>
-      <p>Last updated 29 November 2026.</p>
+      <p>Last updated 20 December 2026.</p>
 
       <h2>Buying Sprig</h2>
       <p>

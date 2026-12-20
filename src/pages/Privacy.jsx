@@ -8,7 +8,7 @@ export default function Privacy() {
     <Prose title="Privacy">
       <Seo title="Privacy · Sprig" description="Sprig keeps everything on your phone." path="privacy/" />
       <p className="lede">
-        Sprig, an app by Forge-Tech, has no account, no analytics, no advertising and no tracking. It has no internet
+        Sprig, an app by Forge-Tech LLC, has no account, no analytics, no advertising and no tracking. It has no internet
         access: what you put in it stays on your phone. Phone backups to Google are switched off, so
         uninstalling the app deletes your data.
       </p>
