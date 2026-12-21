@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
   <!-- The app's launcher icon. -->
   <rect x="18" y="18" width="72" height="72" rx="18" fill="#12301C"/>
-  <path d="M54,80C54,70 54,62 54,51" fill="none" stroke="#CFE66B" stroke-width="4" stroke-linecap="round"/><path fill="#CFE66B" d="M54,52C54,36 64,28 80,28C80,44 70,52 54,52z"/><path fill="#CFE66B" fill-opacity=".75" d="M54,64C54,52 46,44 31,44C31,57 40,64 54,64z"/>
+  <path fill="#CFE66B" fill-rule="evenodd" d="M54,22C54,22 77,45 77,61A23,23 0,0 1,31 61C31,45 54,22 54,22zM42.1,76.3L44.3,73.3C39.3,62.4 49.3,48.4 65,47C68.7,62.4 58.7,76.4 46.6,75.2L44.7,78.1A1.6,1.6 0,0 1,42.1 76.3z"/>
 </svg>
