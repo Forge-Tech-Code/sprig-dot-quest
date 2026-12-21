@@ -8,12 +8,13 @@ import { asset } from '../images'
 
 const EVERY = 7 // Monty's days between waterings
 
-/** What the app does today (`../sprig`: ui/home, widget/, reminders/). */
+/** What the app does today (`../sprig`: ui/home, ui/calendar, widget/, reminders/). */
 const WHAT = [
   ['Tap to water', 'Wrong plant? Undo it.'],
   ['Still damp?', 'Say so, and Sprig asks again in two days.'],
-  ['On your home screen', 'The windowsill is a widget. Water a thirsty plant without opening the app.'],
-  ['One quiet reminder', 'Once a day if you want it, and only when somebody needs water.'],
+  ['A watering calendar', 'What you watered, and who wants water next, by month or by week.'],
+  ['On your home screen', 'Your plants on a windowsill, as a widget. Water a thirsty plant without opening the app.'],
+  ['One quiet reminder', 'Once a day if you want it, and only when somebody needs water. Leave out any plant you like.'],
 ]
 
 function statusOn(day) {
@@ -48,7 +49,7 @@ export default function Home() {
         <section className="deep">
           <div className="wrap split">
             <img className="phone" src={asset('photos/app.webp')} width="620" height="1237" loading="lazy"
-              alt="Sprig's home screen: plants on a windowsill, and a list with the thirsty ones first" />
+              alt="Sprig's home screen: a drooping basil on lime, a button to water it, and the other plants in a row with the thirsty ones first" />
             <div>
               <h2>The thirsty ones come first.</h2>
               <ul className="what">
@@ -62,7 +63,7 @@ export default function Home() {
           <div className="wrap">
             <div>
               <h2>This year, keep them all alive.</h2>
-              <p>A New Year's resolution for people with plants: add them once, and let Sprig keep count. There is a Christmas look too, with fairy lights on the sill. Turn it on in Settings.</p>
+              <p>A New Year's resolution for people with plants: add them once, and let Sprig keep count. There is a Christmas look too, with fairy lights on the sill. Pick it under Theme.</p>
             </div>
             <img src={asset('photos/orchid.webp')} width="520" height="480" loading="lazy" alt="" />
           </div>
