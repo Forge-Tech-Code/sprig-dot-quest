@@ -1,4 +1,4 @@
-# sprig-web
+# sprig-dot-quest
 
 The website for Sprig: landing page, privacy policy and terms. Live at https://sprig.quest/.
 

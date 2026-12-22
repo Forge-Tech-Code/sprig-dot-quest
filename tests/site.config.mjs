@@ -5,7 +5,7 @@ import { site as siteInfo } from '../src/siteInfo.js'
 export const site = {
   origin: siteInfo.url.replace(/\/$/, ''),
   // The github.io project-pages path, which the same build must also work under.
-  subPath: '/sprig-web/',
+  subPath: '/sprig-dot-quest/',
   pages: [
     { path: '/', lang: 'en', indexable: true, minText: 300, jsonLd: false },
     { path: '/privacy/', lang: 'en', indexable: true, minText: 500, minDescription: 20, jsonLd: false },
