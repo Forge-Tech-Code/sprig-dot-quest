@@ -58,12 +58,12 @@ export default function Home() {
             </div>
           </div>
         </section>
-        {/* Seasonal: take the Christmas sentences out in early January, and the whole section at the end of January. */}
+        {/* Seasonal: take the whole section at the end of January. */}
         <section className="season">
           <div className="wrap">
             <div>
               <h2>This year, keep them all alive.</h2>
-              <p>A New Year's resolution for people with plants: add them once, and let Sprig keep count. There is a Christmas look too, with fairy lights on the sill. Pick it under Theme.</p>
+              <p>A New Year's resolution for people with plants: add them once, and let Sprig keep count. There is a New Year look too, a night window with gold sparkles behind your plant. Pick it under Theme.</p>
             </div>
             <img src={asset('photos/orchid.webp')} width="520" height="480" loading="lazy" alt="" />
           </div>
