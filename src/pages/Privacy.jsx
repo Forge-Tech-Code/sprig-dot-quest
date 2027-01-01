@@ -9,8 +9,9 @@ export default function Privacy() {
       <Seo title="Privacy · Sprig" description="Sprig keeps everything on your phone." path="privacy/" />
       <p className="lede">
         Sprig, an app by Forge-Tech LLC, has no account, no analytics, no advertising and no tracking. It has no internet
-        access: what you put in it stays on your phone. Phone backups to Google are switched off, so
-        uninstalling the app deletes your data.
+        access: what you put in it stays on your phone, unless you save a backup file and take it somewhere else yourself.
+        Phone backups to Google are switched off, so uninstalling the app deletes your data. Save a backup file first, in
+        Settings, if you want to keep it. Uninstalling does not delete backup files you saved.
       </p>
 
       <h2>Reminders</h2>
